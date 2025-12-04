@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS weather_app;
+
+USE weather_app;
+
+CREATE TABLE IF NOT EXISTS weather_cache (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  city VARCHAR(255) NOT NULL,
+  weather_data JSON NOT NULL,
+  timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(city)
+);
